@@ -1,0 +1,5 @@
+customtkinter>=5.2
+matplotlib>=3.8
+pytest>=8.0
+# Solo para verificar resultados en tests/ (no se usa en src/):
+networkx>=3.2

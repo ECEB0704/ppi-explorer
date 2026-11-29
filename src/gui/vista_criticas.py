@@ -84,7 +84,7 @@ class VistaCriticas(VistaBase):
         self.cifras = {}
         for i, (clave, titulo) in enumerate((
             ("articulaciones", "Articulaciones"), ("puentes", "Puentes"),
-            ("bloques", "Componentes biconexas"), ("bloque_mayor", "Bloque más grande"),
+            ("bloques", "Comp. biconexas"), ("bloque_mayor", "Bloque más grande"),
         )):
             tarjeta = Tarjeta(panel)
             tarjeta.grid(row=i // 2, column=i % 2, sticky="nsew", padx=3, pady=3)
@@ -96,11 +96,12 @@ class VistaCriticas(VistaBase):
             self.cifras[clave] = valor
 
         self.lbl_mayor = etiqueta_mono(panel, "", tamano=9, negrita=True, anchor="w",
-                                       justify="left", wraplength=280, height=30)
+                                       justify="left", wraplength=280)
         self.lbl_mayor.grid(row=2, column=0, columnspan=2, sticky="ew", padx=6, pady=(10, 4))
 
         etiqueta_mono(panel, "Simulación · retirar la proteína seleccionada",
-                      tamano=10, negrita=True, height=18).grid(
+                      tamano=10, negrita=True, anchor="w", justify="left",
+                      wraplength=280).grid(
             row=3, column=0, columnspan=2, sticky="w", padx=6, pady=(12, 4))
         self.tarjeta_sim = Tarjeta(panel, fg_color=tema.FONDO)
         self.tarjeta_sim.grid(row=4, column=0, columnspan=2, sticky="ew", padx=6, pady=(0, 6))

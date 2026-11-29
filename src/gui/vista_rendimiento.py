@@ -125,7 +125,7 @@ class VistaRendimiento(VistaBase):
         ax.clear()
         ax.set_facecolor(tema.TARJETA)
         ax.text(0.5, 0.5, "EJECUTE EL EXPERIMENTO PARA VER LA GRÁFICA", ha="center",
-                va="center", color=tema.TAUPE, fontsize=9,
+                va="center", color=tema.TAUPE, fontsize=11,
                 family=tema.familia_mono_matplotlib(), transform=ax.transAxes)
         ax.set_xticks([])
         ax.set_yticks([])
@@ -146,15 +146,15 @@ class VistaRendimiento(VistaBase):
                     color=color, label=nombre)
             r2[clave] = r_cuadrado(xs, ys)
         ax.set_xlabel("|V| + |E| del subgrafo", color=tema.TEXTO,
-                      family=tema.familia_mono_matplotlib(), fontsize=9)
+                      family=tema.familia_mono_matplotlib(), fontsize=11)
         ax.set_ylabel("Tiempo (ms, mediana de repeticiones)", color=tema.TEXTO,
-                      family=tema.familia_mono_matplotlib(), fontsize=9)
+                      family=tema.familia_mono_matplotlib(), fontsize=11)
         ax.tick_params(colors=tema.TAUPE, labelsize=8)
         for lado in ("top", "right"):
             ax.spines[lado].set_visible(False)
         for lado in ("left", "bottom"):
             ax.spines[lado].set_color(tema.TAUPE_CLARO)
-        ax.legend(frameon=False, fontsize=8, labelcolor=tema.TEXTO, loc="upper left")
+        ax.legend(frameon=False, fontsize=10, labelcolor=tema.TEXTO, loc="upper left")
         self.canvas.draw_idle()
         return r2
 

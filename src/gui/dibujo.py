@@ -41,7 +41,7 @@ def mensaje_en_lienzo(ax, texto: str, color: str = tema.TAUPE) -> None:
     """Limpia los ejes y escribe un mensaje centrado."""
     _limpiar_ejes(ax)
     ax.text(0.5, 0.5, texto.upper(), ha="center", va="center", color=color,
-            fontsize=10, family=tema.familia_mono_matplotlib(),
+            fontsize=12, family=tema.familia_mono_matplotlib(),
             transform=ax.transAxes)
 
 
@@ -96,7 +96,7 @@ def dibujar_grafo(ax, grafo: Grafo, resaltar_nodos: Iterable[int] = (),
     for u in a_etiquetar:
         es_foco = u in nodos_foco
         ax.annotate(str(u), pos[u], xytext=(6, 6), textcoords="offset points",
-                    ha="left", va="bottom", fontsize=8 if es_foco else 6.5,
+                    ha="left", va="bottom", fontsize=9.5 if es_foco else 8,
                     family=familia, zorder=5,
                     color=tema.VIOLETA if es_foco else tema.TEXTO,
                     fontweight="bold" if es_foco else "normal")

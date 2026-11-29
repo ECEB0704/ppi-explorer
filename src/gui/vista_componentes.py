@@ -38,7 +38,7 @@ class VistaComponentes(VistaBase):
         self.componente_seleccionada: int | None = None
         self._filas = []
         # Pantalla 02: índice a la izquierda, dibujo a la derecha, miembros debajo.
-        self.grid_columnconfigure(0, weight=0, minsize=440)
+        self.grid_columnconfigure(0, weight=0, minsize=500)
         self.grid_columnconfigure(1, weight=1, minsize=0)
         self.grid_rowconfigure(1, weight=3)
         self.grid_rowconfigure(2, weight=1)
@@ -56,9 +56,9 @@ class VistaComponentes(VistaBase):
         self.lbl_filtro = etiqueta_mono(self.panel, "", tamano=9, anchor="w")
         self.lbl_filtro.grid(row=2, column=0, sticky="ew", padx=14)
         self.tabla = Tabla(self.panel, [
-            ("id", "ID", 45, "w"), ("tamano", "Nodos", 65, "e"),
-            ("aristas", "Aristas", 70, "e"), ("porcentaje", "% red", 75, "e"),
-            ("maximo", "Gr. máx.", 85, "e"),
+            ("id", "ID", 55, "w"), ("tamano", "Nodos", 75, "e"),
+            ("aristas", "Aristas", 90, "e"), ("porcentaje", "% red", 80, "e"),
+            ("maximo", "Gr. máx.", 100, "e"),
         ], alto_filas=8)
         self.tabla.grid(row=3, column=0, sticky="nsew", padx=6, pady=(0, 6))
         self.tabla.arbol.bind("<<TreeviewSelect>>", self._seleccionar)

@@ -48,18 +48,18 @@ class VistaConectividad(VistaBase):
         # ---------------- panel derecho
         p = self.panel
         relleno = {"padx": 20}
-        etiqueta_mono(p, "Proteína origen (ID)", tamano=10).pack(anchor="w", pady=(20, 4), **relleno)
+        etiqueta_mono(p, "Proteína origen (ID)", tamano=10).pack(anchor="w", pady=(16, 4), **relleno)
         self.ent_origen = campo(p, "p. ej. 67")
         self.ent_origen.pack(fill="x", **relleno)
-        etiqueta_mono(p, "Proteína destino (ID)", tamano=10).pack(anchor="w", pady=(12, 4), **relleno)
+        etiqueta_mono(p, "Proteína destino (ID)", tamano=10).pack(anchor="w", pady=(10, 4), **relleno)
         self.ent_destino = campo(p, "p. ej. 1426")
         self.ent_destino.pack(fill="x", **relleno)
         for entrada in (self.ent_origen, self.ent_destino):
             entrada.bind("<Return>", lambda _e: self.buscar())
 
         boton_principal(p, "Buscar camino (BFS)", self.buscar).pack(
-            fill="x", pady=(16, 6), **relleno)
-        self.lbl_error = ctk.CTkLabel(p, text="", text_color=tema.ERROR,
+            fill="x", pady=(14, 4), **relleno)
+        self.lbl_error = ctk.CTkLabel(p, text="", text_color=tema.ERROR, height=20,
                                       font=tema.fuente_texto(13), anchor="w",
                                       justify="left", wraplength=tema.ANCHO_PANEL - 44)
         self.lbl_error.pack(fill="x", **relleno)
@@ -73,7 +73,7 @@ class VistaConectividad(VistaBase):
         self.res_tiempo = self._tarjeta_resultado(fila, "Tiempo BFS", grid=(0, 1))
 
         etiqueta_mono(p, "Secuencia del camino", tamano=10).pack(
-            anchor="w", pady=(14, 6), **relleno)
+            anchor="w", pady=(10, 6), **relleno)
         self.marco_chips = ctk.CTkFrame(p, fg_color="transparent")
         self.marco_chips.pack(fill="x", **relleno)
         etiqueta_mono(self.marco_chips, "—", tamano=12).grid(row=0, column=0, sticky="w")
@@ -103,13 +103,13 @@ class VistaConectividad(VistaBase):
             tarjeta.grid(row=grid[0], column=grid[1], sticky="nsew",
                          padx=(0, 4) if grid[1] == 0 else (4, 0))
         else:
-            tarjeta.pack(fill="x", padx=20, pady=(10, 0))
-        etiqueta_mono(tarjeta, rotulo, tamano=9).pack(anchor="w", padx=14, pady=(10, 0))
+            tarjeta.pack(fill="x", padx=20, pady=(6, 0))
+        etiqueta_mono(tarjeta, rotulo, tamano=9).pack(anchor="w", padx=14, pady=(8, 0))
         valor = ctk.CTkLabel(tarjeta, text="—", text_color=tema.TEXTO,
                              font=tema.fuente_titulo(24), anchor="w")
         valor.pack(anchor="w", padx=14)
         detalle = etiqueta_mono(tarjeta, "", tamano=9, anchor="w")
-        detalle.pack(anchor="w", padx=14, pady=(0, 10))
+        detalle.pack(anchor="w", padx=14, pady=(0, 8))
         return valor, detalle
 
     # ================================================================ estado

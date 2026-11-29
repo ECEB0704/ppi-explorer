@@ -100,17 +100,33 @@ def inicializar_fuentes(raiz) -> None:
     familia_mono = FAMILIA_MONO if disponible(FAMILIA_MONO) else RESPALDO_MONO
 
 
+# Legibilidad: las vistas piden tamaños "de diseño" (9, 10, 12...). Aquí se
+# agranda el texto pequeño de forma uniforme para que se lea bien en pantalla
+# sin tocar cada vista. Los títulos grandes no cambian.
+AUMENTO_MONO = 2       # rótulos, cifras pequeñas, IDs
+AUMENTO_TEXTO = 1      # textos de párrafo y botones
+LIMITE_AUMENTO = 16    # desde este tamaño ya no se agranda
+MINIMO_MONO = 12       # ningún texto en mono baja de 12 px
+MINIMO_TEXTO = 14      # ningún texto normal baja de 14 px
+
+
+def _ajustar(tamano: int, aumento: int, minimo: int) -> int:
+    if tamano >= LIMITE_AUMENTO:
+        return tamano
+    return max(tamano + aumento, minimo)
+
+
 def fuente_titulo(tamano: int = 34) -> ctk.CTkFont:
     return ctk.CTkFont(family=familia_texto, size=tamano, weight="bold")
 
 
 def fuente_texto(tamano: int = 14, negrita: bool = False) -> ctk.CTkFont:
-    return ctk.CTkFont(family=familia_texto, size=tamano,
+    return ctk.CTkFont(family=familia_texto, size=_ajustar(tamano, AUMENTO_TEXTO, MINIMO_TEXTO),
                        weight="bold" if negrita else "normal")
 
 
 def fuente_mono(tamano: int = 12, negrita: bool = False) -> ctk.CTkFont:
-    return ctk.CTkFont(family=familia_mono, size=tamano,
+    return ctk.CTkFont(family=familia_mono, size=_ajustar(tamano, AUMENTO_MONO, MINIMO_MONO),
                        weight="bold" if negrita else "normal")
 
 

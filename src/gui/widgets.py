@@ -92,10 +92,10 @@ def _configurar_estilo_tabla() -> None:
     estilo.theme_use("clam")
     estilo.configure("PPI.Treeview", background=tema.TARJETA,
                      fieldbackground=tema.TARJETA, foreground=tema.TEXTO,
-                     font=(tema.familia_mono, 11), rowheight=28,
+                     font=(tema.familia_mono, 13), rowheight=32,
                      borderwidth=0, relief="flat")
     estilo.configure("PPI.Treeview.Heading", background=tema.TARJETA,
-                     foreground=tema.TAUPE, font=(tema.familia_mono, 10, "bold"),
+                     foreground=tema.TAUPE, font=(tema.familia_mono, 12, "bold"),
                      borderwidth=0, relief="flat", padding=(8, 6))
     estilo.map("PPI.Treeview.Heading", background=[("active", tema.TARJETA)])
     estilo.map("PPI.Treeview", background=[("selected", tema.VIOLETA_SUAVE)],

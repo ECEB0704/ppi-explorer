@@ -20,3 +20,7 @@ Thumbs.db
 # Resultados generados (se conserva la carpeta)
 resultados/*
 !resultados/.gitkeep
+
+# Archivos locales que no se suben
+referencia/DESIGN.md
+notas/

@@ -24,10 +24,11 @@ def dfs_componentes(adj: dict[int, list[int]]
                      de mayor a menor tamaño. La componente en la posición i
                      tiene id i + 1, es decir, la componente 1 es la mayor.
 
-    Complejidad: O(V + E). Cada nodo entra a la pila una sola vez y cada
+    Recorrido: O(V + E). Cada nodo entra a la pila una sola vez y cada
     lista de adyacencia se recorre una sola vez. Se usa una pila explícita en
     lugar de recursión para no superar el límite de recursión de Python en
-    componentes grandes (la mayor tiene 1458 nodos).
+    componentes grandes (la mayor tiene 1458 nodos). El ordenamiento de
+    miembros y componentes añade hasta O(V log V) para la salida determinista.
     """
     visitado: set[int] = set()
     componentes: list[list[int]] = []
@@ -132,10 +133,39 @@ def ufds_componentes(nodos: list[int], aristas: list[tuple[int, int]]
     """
     Componentes conexas con Union-Find (unión por rango + compresión de caminos).
 
-    Debe devolver nodo -> representante (raíz) de su conjunto. Dos nodos
+    Devuelve nodo -> representante (raíz) de su conjunto. Dos nodos
     están en la misma componente si y solo si tienen el mismo representante.
     Sirve para validar `dfs_componentes` (deben salir 173 conjuntos).
 
-    Complejidad objetivo: O((V + E) · α(V)).
+    Complejidad amortizada: O((V + E) · α(V)); espacio adicional O(V).
+    Los extremos de cada arista deben pertenecer a `nodos` (ValueError si no).
     """
-    raise NotImplementedError("TODO: Leonardo")
+    padre = {u: u for u in nodos}
+    rango = {u: 0 for u in nodos}
+
+    def encontrar(u: int) -> int:
+        # Buscar la raíz sin recursión y comprimir todo el camino hasta ella.
+        raiz = u
+        while padre[raiz] != raiz:
+            raiz = padre[raiz]
+        while padre[u] != u:
+            siguiente = padre[u]
+            padre[u] = raiz
+            u = siguiente
+        return raiz
+
+    for u, v in aristas:
+        if u not in padre or v not in padre:
+            raise ValueError(f"La arista ({u}, {v}) usa un nodo inexistente")
+        ru, rv = encontrar(u), encontrar(v)
+        if ru == rv:
+            continue
+        # El árbol de menor rango queda bajo el de mayor rango.
+        if rango[ru] < rango[rv]:
+            ru, rv = rv, ru
+        padre[rv] = ru
+        if rango[ru] == rango[rv]:
+            rango[ru] += 1
+
+    # Incluir también los aislados y devolver raíces, no padres intermedios.
+    return {u: encontrar(u) for u in nodos}

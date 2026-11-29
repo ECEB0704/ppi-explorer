@@ -122,7 +122,62 @@ def articulaciones_puentes(adj: dict[int, list[int]], nodos: list[int]
     Esperado en el dataset: 460 articulaciones y 1098 puentes.
     Complejidad objetivo: O(V + E).
     """
-    raise NotImplementedError("TODO: Eduardo")
+    disc: dict[int, int] = {}
+    low: dict[int, int] = {}
+    padre: dict[int, int | None] = {}
+    tiempo = 0
+    articulaciones: set[int] = set()
+    puentes: list[tuple[int, int]] = []
+    bloques: list[set[int]] = []
+    pila_aristas: list[tuple[int, int]] = []
+
+    for raiz in nodos:
+        if raiz in disc:
+            continue
+        disc[raiz] = low[raiz] = tiempo
+        tiempo += 1
+        padre[raiz] = None
+        hijos_raiz = 0
+        pila = [(raiz, iter(adj[raiz]))]
+        while pila:
+            u, it = pila[-1]
+            avanzo = False
+            for v in it:
+                if v not in disc:                          # arista de árbol
+                    padre[v] = u
+                    disc[v] = low[v] = tiempo
+                    tiempo += 1
+                    pila_aristas.append((u, v))
+                    pila.append((v, iter(adj[v])))
+                    if u == raiz:
+                        hijos_raiz += 1
+                    avanzo = True
+                    break
+                elif v != padre[u] and disc[v] < disc[u]:   # arista de retroceso
+                    low[u] = min(low[u], disc[v])
+                    pila_aristas.append((u, v))
+            if avanzo:
+                continue
+            pila.pop()                                      # u terminado
+            p = padre[u]
+            if p is not None:
+                low[p] = min(low[p], low[u])
+                if low[u] > disc[p]:
+                    puentes.append((p, u))
+                if low[u] >= disc[p]:
+                    if padre[p] is not None:
+                        articulaciones.add(p)
+                    bloque: set[int] = set()
+                    while True:
+                        a, b = pila_aristas.pop()
+                        bloque.update((a, b))
+                        if (a, b) == (p, u):
+                            break
+                    bloques.append(bloque)
+        if hijos_raiz >= 2:
+            articulaciones.add(raiz)
+
+    return articulaciones, puentes, bloques
 
 
 # ======================================================================

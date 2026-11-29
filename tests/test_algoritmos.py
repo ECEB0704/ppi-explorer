@@ -152,12 +152,67 @@ def test_articulaciones_puentes(grafo):
 
 # ------------------------------------------------------------------ UFDS (Leonardo)
 def test_ufds_componentes(grafo, comps):
-    rep = llamar_o_saltar(algoritmos.ufds_componentes, grafo.nodos, grafo.aristas())
+    rep = algoritmos.ufds_componentes(grafo.nodos, grafo.aristas())
     assert len(set(rep.values())) == 173
-    etiqueta, _ = comps
-    # misma partición que DFS
-    assert all((rep[u] == rep[v]) == (etiqueta[u] == etiqueta[v])
-               for u, v in [(0, 1), (0, 67), (67, 1426), (5, 6)])
+    _, componentes = comps
+    grupos = {}
+    for u, raiz in rep.items():
+        grupos.setdefault(raiz, set()).add(u)
+    # Comprobar los 1870 miembros, no solo el número de conjuntos o 4 pares.
+    assert set(map(frozenset, componentes)) == set(map(frozenset, grupos.values()))
+    assert set(rep) == set(grafo.nodos)
+    assert all(rep[raiz] == raiz for raiz in rep.values())
+
+
+@pytest.mark.parametrize("nodos,aristas,esperado", [
+    ([], [], []),
+    ([42], [], [{42}]),
+    ([-8, 10, 500], [], [{-8}, {10}, {500}]),
+    ([10, 20, 30, 40], [(10, 20), (20, 30), (30, 10), (20, 10), (40, 40)],
+     [{10, 20, 30}, {40}]),
+    ([1, 2, 3, 4, 5, 6], [(1, 2), (3, 4), (5, 6), (2, 4), (6, 4)],
+     [{1, 2, 3, 4, 5, 6}]),
+])
+def test_ufds_casos_borde(nodos, aristas, esperado):
+    originales = nodos[:], aristas[:]
+    rep = algoritmos.ufds_componentes(nodos, aristas)
+    grupos = {}
+    for u, raiz in rep.items():
+        grupos.setdefault(raiz, set()).add(u)
+    assert set(map(frozenset, grupos.values())) == set(map(frozenset, esperado))
+    assert all(rep[raiz] == raiz for raiz in rep.values())
+    assert (nodos, aristas) == originales
+
+
+def test_ufds_nodo_inexistente():
+    with pytest.raises(ValueError, match="nodo inexistente"):
+        algoritmos.ufds_componentes([1], [(1, 2)])
+
+
+def test_ufds_cadena_larga():
+    nodos = list(range(5000))
+    rep = algoritmos.ufds_componentes(nodos, list(zip(nodos, nodos[1:])))
+    assert len(rep) == 5000
+    assert len(set(rep.values())) == 1
+
+
+def test_ufds_todos_los_grafos_de_cuatro_nodos():
+    """Oráculo independiente: los 64 grafos simples sobre cuatro nodos."""
+    import itertools
+    import networkx as nx
+
+    nodos = [-10, 5, 80, 999]
+    posibles = list(itertools.combinations(nodos, 2))
+    for mascara in range(1 << len(posibles)):
+        aristas = [arista for i, arista in enumerate(posibles) if mascara & (1 << i)]
+        g = nx.Graph()
+        g.add_nodes_from(nodos)
+        g.add_edges_from(aristas)
+        rep = algoritmos.ufds_componentes(nodos, aristas)
+        grupos = {}
+        for u, raiz in rep.items():
+            grupos.setdefault(raiz, set()).add(u)
+        assert set(map(frozenset, grupos.values())) == set(map(frozenset, nx.connected_components(g)))
 
 
 # ------------------------------------------------------------------ experimentos (Eduardo)
